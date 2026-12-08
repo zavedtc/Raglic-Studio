@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <style>@media (prefers-color-scheme: dark){.frame{stroke:#e9e9ec}}</style>
+  <rect x="7" y="7" width="86" height="86" rx="27" fill="none" stroke-width="8" class="frame" stroke="#2f3337"/>
+  <path fill="#ff6a3d" d="M50 21C53.2 38 62 46.8 79 50C62 53.2 53.2 62 50 79C46.8 62 38 53.2 21 50C38 46.8 46.8 38 50 21Z"/>
+</svg>
