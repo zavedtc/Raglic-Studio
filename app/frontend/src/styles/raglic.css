@@ -1604,3 +1604,25 @@ kbd {
   }
 }
 
+/* ===== Models ===== */
+.models-page .models-header { align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.models-heading { min-width: 0; flex: 1 1 320px; }
+.models-heading .page-title { font-family: var(--font-display, "Bricolage Grotesque Variable", sans-serif); font-size: 2rem; letter-spacing: -0.02em; margin: 0; }
+.models-sub { margin: 6px 0 0; max-width: 52ch; font-size: 0.86rem; line-height: 1.45; color: var(--md-sys-color-on-surface-variant); }
+.models-tabs { align-self: flex-start; padding: 4px; border-radius: 999px; }
+.models-tabs .segmented-item { border-radius: 999px; padding-inline: 16px; }
+.models-tabs .segmented-item[aria-selected="true"] { background: #0f1217; color: #fff; box-shadow: none; }
+.models-section-label { margin-top: 22px; font-weight: 600; }
+.models-count { padding: 1px 8px; border-radius: 999px; background: var(--md-sys-color-surface-variant, rgba(127,127,127,.15)); font-size: 0.72rem; }
+.models-local-row.is-loaded { border-color: #3fcfb9; box-shadow: inset 3px 0 0 #3fcfb9; }
+.models-card { border-radius: 18px; padding: 16px 18px 14px; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.models-card:hover { transform: translateY(-2px); border-color: #ff6a3d; box-shadow: 0 8px 22px rgba(15,18,23,.10); }
+.models-group-label { font-family: var(--font-display, "Bricolage Grotesque Variable", sans-serif); font-size: 1.02rem; letter-spacing: -0.01em; }
+.models-fit-pill { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 2px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; color: #0f7a6b; background: rgba(63,207,185,.16); cursor: help; white-space: nowrap; }
+.models-fit-pill i { width: 6px; height: 6px; border-radius: 50%; background: #3fcfb9; }
+[data-theme*="dark"] .models-fit-pill, .dark .models-fit-pill { color: #3fcfb9; }
+.models-card-download { background: #ff6a3d; border-color: #ff6a3d; color: #fff; border-radius: 10px; }
+.models-card-download:hover:not(:disabled) { background: #c2370f; border-color: #c2370f; }
+.models-card-done { color: #0f7a6b; font-weight: 600; }
+@media (max-width: 720px) { .models-library-grid { grid-template-columns: minmax(0,1fr); } .models-search { width: 100%; } .models-header-tools { width: 100%; } }
+
