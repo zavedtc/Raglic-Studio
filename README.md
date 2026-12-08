@@ -16,7 +16,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Offline-100%25-green?style=for-the-badge&logo=offline" alt="100% Offline" />
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-blue?style=for-the-badge" alt="Platforms" />
-  <img src="https://img.shields.io/badge/License-MIT-orange?style=for-the-badge" alt="License" />
+  <img src="https://img.shields.io/badge/License-Raglic-orange?style=for-the-badge" alt="License" />
 </p>
 
 ---
@@ -163,7 +163,7 @@ Raglic-Studio/
 ├── windows.bat                # Windows Launcher (Double-click entrypoint)
 ├── linux.sh                   # Linux Launcher (Terminal entrypoint)
 ├── mac.sh                     # macOS Launcher (Terminal entrypoint)
-├── LICENSE                    # MIT Open Source License
+├── LICENSE                    # Raglic License (personal use)
 ├── .gitignore                 # Excludes models and output images from version control
 ├── README.md                  # Detailed system documentation
 ├── scripts/
@@ -367,6 +367,6 @@ Then restart the app with `./linux.sh` (Linux) or `./mac.sh` (macOS).
 
 **Raglic Studio** is developed and maintained by **Raglic** (© 2026 Raglic).
 
-It is released under the MIT License - see the [LICENSE](LICENSE) file, which carries the copyright notices the license requires.
+Raglic Studio is free for personal use under the Raglic License - see [LICENSE](LICENSE). Commercial use and redistribution need written permission from Raglic. Third-party code keeps its own license; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 It also bundles or downloads these open-source engines, each under its own license: [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp), [llama.cpp](https://github.com/ggml-org/llama.cpp), [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and [Kokoro](https://github.com/hexgrad/kokoro). Model weights are subject to their respective creators' licenses.
