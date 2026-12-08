@@ -10,7 +10,11 @@
 <p align="center"><em>Made by Raglic</em></p>
 
 <p align="center">
-  <strong>A premium, zero-configuration local AI studio and offline GUI for Stable Diffusion (Image Generation), LLMs (Chat), Whisper (Speech-to-Text), and Kokoro (Text-to-Speech). Powered by hardware-accelerated GPU and NPU execution on Windows, Linux, and macOS.</strong>
+  <strong>Raglic Studio is a free, private, offline AI studio that runs on your own computer. Generate images with Stable Diffusion, chat with local LLMs through llama.cpp, transcribe speech with Whisper and turn text into natural voice with Kokoro, all in one app. No cloud, no account and no tracking, on macOS (Apple Silicon), Windows and Linux.</strong>
+</p>
+
+<p align="center">
+  Local AI &middot; offline AI image generator &middot; local LLM chat &middot; speech to text &middot; text to speech &middot; GGUF models &middot; GPU and NPU acceleration
 </p>
 
 <p align="center">
@@ -81,7 +85,7 @@
 
 ## <a id="what-is-raglic-studio"></a>📖 What is Raglic Studio?
 
-**Raglic Studio** is a completely offline, zero-setup, self-contained AI studio for Windows, Linux, and macOS. Unlike cloud-based AI systems, it runs entirely on your own hardware with no censorship, tracking, subscriptions, or login requirements.
+**Raglic Studio** is a private, offline AI studio for Windows, Linux, and macOS: a local alternative to cloud tools for AI image generation, LLM chat, speech-to-text and text-to-speech. Unlike cloud-based AI systems, it runs entirely on your own hardware with no censorship, tracking, subscriptions, or login requirements.
 
 It unifies four major local AI capabilities into one high-performance desktop interface:
 1. **🎨 Image Generation (Stable Diffusion):** Generate and edit high-quality images offline using `.safetensors`, `.gguf`, or `.ckpt` model weights.
