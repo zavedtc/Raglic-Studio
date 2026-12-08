@@ -25,7 +25,7 @@
 
 ---
 
-## <a id="screenshots"></a>📸 Screenshots
+## <a id="screenshots"></a>Screenshots
 
 <p align="center">
   <img src="docs/screenshots/studio.jpg" alt="The Raglic Studio home screen" width="900" />
@@ -65,58 +65,61 @@
 ---
 
 
-## 📖 Table of Contents
+## Table of Contents
 * [Screenshots](#screenshots)
 * [What is Raglic Studio?](#what-is-raglic-studio)
-* [Key Features](#key-features)
-* [Workspace & Engine Architecture](#workspace-architecture)
+* [Key features](#key-features)
+* [How it works](#workspace-architecture)
 * [Supported Models](#supported-models)
-* [Folder Architecture](#folder-architecture)
+* [Folder layout](#folder-architecture)
 * [Getting Started](#getting-started)
   * [Windows Setup](#windows-setup)
   * [Linux Setup](#linux-setup)
   * [macOS Setup](#macos-setup)
-* [Hardware Compatibility & Acceleration](#hardware-compatibility-acceleration)
-* [Troubleshooting & FAQ](#troubleshooting-faq)
-* [Building From Source](#building-from-source)
-* [Licensing](#licensing)
+* [Hardware support](#hardware-compatibility-acceleration)
+* [Troubleshooting](#troubleshooting-faq)
+* [Building from source](#building-from-source)
+* [License and credits](#licensing)
 
 ---
 
-## <a id="what-is-raglic-studio"></a>📖 What is Raglic Studio?
+## <a id="what-is-raglic-studio"></a>What is Raglic Studio?
 
-**Raglic Studio** is a private, offline AI studio for Windows, Linux, and macOS: a local alternative to cloud tools for AI image generation, LLM chat, speech-to-text and text-to-speech. Unlike cloud-based AI systems, it runs entirely on your own hardware with no censorship, tracking, subscriptions, or login requirements.
+Raglic Studio is an AI studio that runs entirely on your own computer. You can make images, chat with a language model, turn speech into text and turn text into speech, all from one window. Nothing is sent to the cloud, and you do not need an account.
 
-It unifies four major local AI capabilities into one high-performance desktop interface:
-1. **🎨 Image Generation (Stable Diffusion):** Generate and edit high-quality images offline using `.safetensors`, `.gguf`, or `.ckpt` model weights.
-2. **💬 Text Chat (LLMs):** Converse privately with open-source language models (GGUF format) powered by official, high-performance `llama.cpp` backends.
-3. **🎙️ Speech-to-Text (Whisper):** Transcribe voice recordings and speech to text in real-time with an integrated `whisper.cpp` engine.
-4. **🗣️ Text-to-Speech (Kokoro TTS):** Convert text outputs into highly natural, lifelike vocal audio offline using the `Kokoro-82M` ONNX model.
+It brings four tools together:
 
----
+1. **Images.** Describe a picture and Stable Diffusion draws it. It works with `.safetensors`, `.gguf` and `.ckpt` model files.
+2. **Chat.** Talk privately with an open-source language model in GGUF format, powered by `llama.cpp`. You can attach files and search the web if you choose.
+3. **Transcribe.** Record or upload audio and get the text back, using `whisper.cpp`.
+4. **Voice.** Type text and hear it read aloud in a natural voice, using the Kokoro-82M model.
 
-## <a id="key-features"></a>🌟 Key Features
-
-*   **100% Offline & Private:** Run inferences locally. No internet, telemetry, cloud logging, or API keys required.
-*   **Zero-Install Portability:** Entire runtime (Node.js, models, GPU backends) is self-contained. Zero global system environment changes.
-*   **Auto-Configured Acceleration:** Auto-detects hardware specs to load CUDA (Nvidia), ROCm (AMD), Vulkan (Intel/AMD/NVIDIA), Metal (macOS), or OpenVINO (Intel NPU) backends.
-*   **Studio Home & Quick Jump:** A home screen with your loaded models, recent images, recent chats and memory use. Press `Ctrl/⌘ K` to jump to any tool, open a chat or switch theme.
-*   **Eight Themes:** Raglic Light and Raglic Dark by default, plus Nord, Sakura, Dracula, Cyberpunk, Forest and OLED.
-*   **Clean Addresses:** Every screen has its own URL (`/images`, `/chat`, `/voice`, `/transcribe`, `/models`, `/settings`), so you can bookmark it or reload without losing your place.
-*   **Integrated Model Manager:** Paste Hugging Face URLs to download weights directly, or drag-and-drop local weights to import them.
-*   **Live Performance Monitor:** Track CPU, RAM, GPU, and VRAM utilization in real-time directly inside the web UI.
-*   **Local Output Gallery:** Saves generated images side-by-side with prompt parameters and metadata JSON files.
+Everything is stored in the project folder, so your prompts, files and results stay with you.
 
 ---
 
-## <a id="workspace-architecture"></a>⚙️ Workspace & Engine Architecture
+## <a id="key-features"></a>Key features
 
-To avoid exhausting system RAM or VRAM, text and image engines are mutually exclusive by default. You can switch between workspaces inside the UI:
+- **Private and offline.** Models run on your machine. There is no telemetry, no cloud logging and no API key.
+- **Self-contained.** The runtime, models and graphics engines live in the project folder. Nothing is installed system-wide.
+- **Picks the right acceleration.** It detects your hardware and uses CUDA (NVIDIA), ROCm (AMD), Vulkan (Intel, AMD, NVIDIA), Metal (Mac) or OpenVINO (Intel NPU).
+- **A home screen and quick jump.** The Studio screen shows what is loaded, your recent images and chats, and your memory use. Press `Ctrl/Cmd + K` to jump to any tool, open a chat or change the theme.
+- **Eight themes.** Raglic Light and Raglic Dark, plus Nord, Sakura, Dracula, Cyberpunk, Forest and OLED.
+- **A web address for every screen.** Pages such as `/images`, `/chat`, `/voice`, `/transcribe`, `/models` and `/settings` can be bookmarked and survive a reload.
+- **A built-in model manager.** Paste a Hugging Face link to download a model, or import files you already have. Each model shows whether it fits your computer.
+- **A live performance monitor.** Watch CPU, memory, GPU and video memory use while you work.
+- **A gallery for your images.** Each image is saved together with its prompt and settings.
 
-*   **Image Generation Workspace:** Uses a dedicated `stable-diffusion.cpp` backend node. Model weights are stored in `app/models/`.
-*   **Text Chat Workspace:** Uses a portable `llama.cpp` server backend. Model weights (.gguf) are stored in `app/llm-models/`. A small Qwen2.5 Coder starter model can be downloaded directly from the Text Chat panel.
-*   **Speech Worker (Whisper):** Runs a localized `whisper-cli` process to convert your vocal input to text.
-*   **Audio Output (Kokoro TTS):** Utilizes `kokoro-js` locally on the server side to read responses in natural voices.
+---
+
+## <a id="workspace-architecture"></a>How it works
+
+Large models need a lot of memory, so the image and chat engines do not run at the same time by default. You switch between them inside the app, and only the one you are using is loaded.
+
+- **Images** use a dedicated `stable-diffusion.cpp` engine. Model files go in `app/models/`.
+- **Chat** uses a `llama.cpp` server. Model files (`.gguf`) go in `app/llm-models/`. A small Qwen2.5 Coder starter model can be downloaded from the Chat screen.
+- **Transcribe** runs a local `whisper-cli` process that converts speech to text.
+- **Voice** uses `kokoro-js` on the local server to read text aloud.
 
 ---
 
@@ -160,7 +163,7 @@ Known-good image models available from the Model Manager:
 
 ---
 
-## <a id="folder-architecture"></a>📁 Folder Architecture
+## <a id="folder-architecture"></a>Folder layout
 
 ```
 Raglic-Studio/
@@ -169,7 +172,7 @@ Raglic-Studio/
 ├── mac.sh                     # macOS Launcher (Terminal entrypoint)
 ├── LICENSE                    # Raglic License (personal use)
 ├── .gitignore                 # Excludes models and output images from version control
-├── README.md                  # Detailed system documentation
+├── README.md                  # Project documentation
 ├── scripts/
 │   ├── setup/                 # Platform setup and backend installers
 │   ├── reset/                 # Clean install & environment repair
@@ -186,55 +189,55 @@ Raglic-Studio/
 
 ---
 
-## <a id="getting-started"></a>🚀 Getting Started
+## <a id="getting-started"></a>Getting started
 
-Ensure you have a modern web browser installed. Follow the quick guide below for your platform:
+You need a modern web browser. Pick your system below. The first launch downloads what it needs and can take a few minutes.
 
 ### Windows Setup
 
-1. **Launch:** Double-click **`windows.bat`**.
+1. **Launch.** Double-click **`windows.bat`**.
    > [!NOTE]
-   > On the first run, the script will automatically download a portable Node.js runtime and configure pre-compiled GPU/CPU backend binaries.
-2. **Add Models:** Drop `.safetensors`, `.gguf`, or `.ckpt` weights into `app/models/` (or download them via the **Model Manager** tab in the UI).
-3. **Generate:** Open `http://localhost:1420` in your browser, select your model, and write a prompt.
+   > On the first run, the script downloads a portable copy of Node.js and sets up the graphics engines for your computer.
+2. **Add a model.** Copy a `.safetensors`, `.gguf` or `.ckpt` file into `app/models/`, or download one from the **Models** screen.
+3. **Start creating.** Open `http://localhost:1420` in your browser, pick your model and write a prompt.
 
 ### Linux Setup
 
-1. **Make executable:** Open a terminal in the project folder and make the script executable:
+1. **Make the launcher runnable.** Open a terminal in the project folder and run:
    ```bash
    chmod +x linux.sh
    ```
-2. **Launch:** Run **`./linux.sh`**.
-   - **NVIDIA GPU Users:** You will be prompted to set up the high-performance **CUDA** backend (downloads prebuilt or automatically compiles from source as a fallback).
-   - **AMD Radeon Performance:** Run with **`./linux.sh --max-perf`** to add the ROCm backend (~1.3 GB download).
-   - **Intel Core Ultra NPU:** Run with **`./linux.sh --setup-openvino`** to configure Intel NPU support (requires Intel Linux NPU driver).
-3. **Add Models:** Drop your weights into `app/models/` or download them via the **Model Manager** tab.
-4. **Generate:** Open `http://localhost:1420` in your browser.
+2. **Launch.** Run **`./linux.sh`**.
+   - **NVIDIA GPU:** you are asked whether to set up the faster **CUDA** engine. It downloads a prebuilt one, or builds it from source if that is not possible.
+   - **AMD Radeon GPU:** run **`./linux.sh --max-perf`** to add the ROCm engine (about 1.3 GB).
+   - **Intel Core Ultra NPU:** run **`./linux.sh --setup-openvino`** to set up NPU support. This needs the Intel Linux NPU driver.
+3. **Add a model.** Copy a model file into `app/models/`, or download one from the **Models** screen.
+4. **Start creating.** Open `http://localhost:1420` in your browser.
 
 ### macOS Setup
 
-1. **Make executable:** Open a terminal in the project folder and make the script executable:
+1. **Make the launcher runnable.** Open a terminal in the project folder and run:
    ```bash
    chmod +x mac.sh
    ```
-2. **Launch:** Run **`./mac.sh`**.
+2. **Launch.** Run **`./mac.sh`**.
    > [!IMPORTANT]
-   > The prebuilt macOS backend is optimized for **Apple Silicon (M1 or newer)** and uses **Metal** GPU acceleration. *(macOS Intel hardware is completely unsupported)*.
-3. **Add Models:** Drop your weights into `app/models/` or download them via the **Model Manager** tab.
-4. **Generate:** Open `http://localhost:1420` in your browser.
+   > The macOS engine is built for **Apple Silicon (M1 or newer)** and uses **Metal** for GPU speed. Intel Macs are not supported.
+3. **Add a model.** Copy a model file into `app/models/`, or download one from the **Models** screen.
+4. **Start creating.** Open `http://localhost:1420` in your browser.
 
 ---
 
-## <a id="hardware-compatibility-acceleration"></a>🖥️ Hardware Compatibility & Acceleration
+## <a id="hardware-compatibility-acceleration"></a>Hardware support
 
 ### Windows
 
 | GPU Vendor | Tech | Status | Notes |
 | :--- | :--- | :--- | :--- |
-| **Nvidia** | CUDA | ✅ Native | Maps `sd-cuda.exe` with Nvidia SDK 12 optimizations. |
-| **AMD Radeon** | Vulkan | ✅ Native | Maps `sd-vulkan.exe` with Vulkan API acceleration. |
-| **Intel Arc** | Vulkan | ✅ Native | Maps `sd-vulkan.exe` for Intel hardware. |
-| **Integrated / None** | CPU | ⚠️ Fallback | Runs on logical CPU threads (slow). |
+| **Nvidia** | CUDA | Native | Maps `sd-cuda.exe` with Nvidia SDK 12 optimizations. |
+| **AMD Radeon** | Vulkan | Native | Maps `sd-vulkan.exe` with Vulkan API acceleration. |
+| **Intel Arc** | Vulkan | Native | Maps `sd-vulkan.exe` for Intel hardware. |
+| **Integrated / None** | CPU | Fallback | Runs on logical CPU threads (slow). |
 
 ### Linux
 
@@ -261,40 +264,40 @@ Ensure you have a modern web browser installed. Follow the quick guide below for
 
 ---
 
-## <a id="troubleshooting-faq"></a>🛠️ Troubleshooting & FAQ
+## <a id="troubleshooting-faq"></a>Troubleshooting
 
 <details>
-  <summary><strong> Reset Environment: If a build fails or you want to clear dependencies</strong></summary>
-  <p>Run <code>scripts/reset/reset.ps1</code> (Windows) or <code>scripts/reset/reset.sh</code> (Linux/macOS). This will clear temporary compilation and package caches to repair your environment. <em>(Note: This preserves your model weights and generated output images).</em></p>
+  <summary><strong>A build fails, or you want a clean start</strong></summary>
+  <p>Run <code>scripts/reset/reset.ps1</code> (Windows) or <code>scripts/reset/reset.sh</code> (Linux and macOS). This clears temporary build and package caches. Your models and generated images are kept.</p>
 </details>
 
 <details>
-  <summary><strong> Linux backends fail to start with <code>GLIBC_2.38 not found</code></strong></summary>
+  <summary><strong>Linux backends fail to start with <code>GLIBC_2.38 not found</code></strong></summary>
   <p>The prebuilt binaries require glibc 2.38+ (e.g. Ubuntu 24.04). If your distribution uses an older glibc version, you can upgrade your operating system or compile the backend from source (see the <a href="#building-from-source">Building From Source</a> guide below).</p>
 </details>
 
 <details>
-  <summary><strong> Port Conflicts: Default port address already busy</strong></summary>
-  <p>The web user interface runs on port <code>1420</code> by default. The GPU backend manager attempts to bind to port <code>8080</code> first, then automatically detects and falls back to a free system port if <code>8080</code> is already occupied.</p>
+  <summary><strong>The default port is already in use</strong></summary>
+  <p>The app opens on port <code>1420</code>. The image engine tries port <code>8080</code> first and moves to a free port by itself if <code>8080</code> is taken.</p>
 </details>
 
 <details>
-  <summary><strong> Opening the studio from another device on your network</strong></summary>
-  <p>The web interface only accepts connections from the computer it runs on, because it has no login. To reach it from another device on purpose, start it with <code>RAGLIC_HOST=0.0.0.0</code> (for example <code>RAGLIC_HOST=0.0.0.0 ./linux.sh</code>, or <code>set RAGLIC_HOST=0.0.0.0</code> before running <code>windows.bat</code>). Anyone on that network can then use it.</p>
+  <summary><strong>Using the studio from another device on your network</strong></summary>
+  <p>The app only accepts connections from the computer it runs on, because it has no login. To reach it from another device on purpose, start it with <code>RAGLIC_HOST=0.0.0.0</code> (for example <code>RAGLIC_HOST=0.0.0.0 ./linux.sh</code>, or <code>set RAGLIC_HOST=0.0.0.0</code> before running <code>windows.bat</code>). Anyone on that network can then use it.</p>
 </details>
 
 <details>
-  <summary><strong> Linux ROCm not loading for AMD Radeon GPUs</strong></summary>
-  <p>Ensure your AMD GPU hardware and host kernel are fully compatible with ROCm 7.13. If ROCm fails to initialize correctly, the application will automatically fall back to Vulkan acceleration.</p>
+  <summary><strong>ROCm does not load on an AMD Radeon GPU</strong></summary>
+  <p>Check that your AMD GPU and Linux kernel support ROCm 7.13. If ROCm cannot start, the app falls back to Vulkan automatically.</p>
 </details>
 
 <details>
-  <summary><strong> Linux uses the integrated GPU instead of the discrete GPU</strong></summary>
+  <summary><strong>Linux uses the integrated GPU instead of the discrete GPU</strong></summary>
   <p>On dual-GPU Linux systems, Vulkan device order can put the integrated Intel GPU at <code>vulkan0</code> and the discrete AMD/NVIDIA GPU at <code>vulkan1</code>. The launcher now tries to prefer a discrete Vulkan device when <code>vulkaninfo --summary</code> is available. To force a device manually, start the app with <code>SD_VULKAN_DEVICE=vulkan1 ./linux.sh</code> or use another index such as <code>vulkan0</code>/<code>vulkan2</code>.</p>
 </details>
 
 <details>
-  <summary><strong> Windows exits with code <code>3221225781</code> (0xC0000135)</strong></summary>
+  <summary><strong>Windows exits with code <code>3221225781</code> (0xC0000135)</strong></summary>
   <p>This code means Windows could not locate a required backend DLL:</p>
   <ul>
     <li><strong>For AMD/Intel Vulkan:</strong> Rerun <code>scripts/setup/setup.ps1</code>. Setup installs the required Microsoft Visual C++ x64 runtime and replaces stale Vulkan binaries with the compatible pinned build. Approve the Windows administrator prompt when it appears.</li>
@@ -304,18 +307,18 @@ Ensure you have a modern web browser installed. Follow the quick guide below for
 </details>
 
 <details>
-  <summary><strong> Windows exits with code <code>3221225501</code> (0xC000001D)</strong></summary>
+  <summary><strong>Windows exits with code <code>3221225501</code> (0xC000001D)</strong></summary>
   <p>This is an illegal CPU instruction from an older machine-specific Windows backend build; it is not evidence that the model or RTX GPU is unsupported. Rerun <code>scripts/setup/setup.ps1</code> to replace the CPU/CUDA binaries with runtime-dispatched builds and install the matching CUDA 12.8 runtime. The corrected CUDA package includes Blackwell targets for RTX 50-series GPUs.</p>
 </details>
 
 <details>
-  <summary><strong> Generation shows "server is not responding or crashed"</strong></summary>
-  <p>This indicates that the local backend engine process terminated. Check your launch terminal (where you executed <code>windows.bat</code>, <code>./linux.sh</code>, or <code>./mac.sh</code>) for the exact console error. Common causes include glibc version mismatches, missing Vulkan drivers, or system out-of-memory (OOM) issues.</p>
+  <summary><strong>Generation says the server is not responding or crashed</strong></summary>
+  <p>The engine process stopped. Look at the terminal where you started the app (<code>windows.bat</code>, <code>./linux.sh</code> or <code>./mac.sh</code>) for the exact error. Common causes are an old glibc version, missing Vulkan drivers, or running out of memory.</p>
 </details>
 
 ---
 
-## <a id="building-from-source"></a>🔨 Building From Source
+## <a id="building-from-source"></a>Building from source
 
 The setup script (`scripts/setup/setup.sh`) now automates building and setting up the CUDA backend from source when selected. If you want to manually build all backends (CPU, Vulkan, and CUDA) at once, you can run the included `scripts/build/build_from_source.sh` script.
 
@@ -367,9 +370,9 @@ Then restart the app with `./linux.sh` (Linux) or `./mac.sh` (macOS).
 
 ---
 
-## <a id="licensing"></a>📝 License & Credits
+## <a id="licensing"></a>License and credits
 
-**Raglic Studio** is developed and maintained by **Raglic** (© 2026 Raglic).
+Raglic Studio is made and maintained by Raglic. Copyright 2026 Raglic.
 
 Raglic Studio is free for personal use under the Raglic License - see [LICENSE](LICENSE). Commercial use and redistribution need written permission from Raglic. Third-party code keeps its own license; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
