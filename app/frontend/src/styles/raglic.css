@@ -1642,3 +1642,30 @@ kbd {
 .settings-slider { accent-color: #ff6a3d; }
 .settings-savebar { border-radius: 16px; border: 1px solid #ff6a3d; }
 
+/* ===== Voice ===== */
+.voice-heading { min-width: 0; }
+.voice-heading .page-title { font-family: var(--font-display, "Bricolage Grotesque Variable", sans-serif); font-size: 2rem; letter-spacing: -0.02em; margin: 0; }
+.voice-sub { margin: 6px 0 0; max-width: 46ch; font-size: 0.86rem; line-height: 1.45; color: var(--md-sys-color-on-surface-variant); }
+.voice-page .page-header { align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.voice-clip-list { border-radius: 20px; overflow: hidden; }
+.voice-play-btn { background: #ff6a3d !important; color: #fff !important; box-shadow: 0 4px 12px rgba(255,106,61,.35); transition: transform .15s ease, background-color .15s ease; }
+.voice-play-btn:hover { background: #c2370f !important; transform: scale(1.06); }
+.voice-clip-main.is-reading .voice-clip-text { color: #c2370f; font-weight: 600; }
+.voice-speak-btn { background: #ff6a3d !important; color: #fff !important; border-radius: 999px; }
+.voice-speak-btn:hover:not(:disabled) { background: #c2370f !important; }
+.voice-page .chat-composer-inner { border-radius: 22px; box-shadow: 0 10px 30px rgba(15,18,23,.10); }
+.voice-dictation-dot { background: #ff6a3d; }
+
+/* ===== Transcribe ===== */
+.transcribe-heading { min-width: 0; }
+.transcribe-heading .page-title { font-family: var(--font-display, "Bricolage Grotesque Variable", sans-serif); font-size: 2rem; letter-spacing: -0.02em; margin: 0; }
+.transcribe-sub { margin: 6px 0 0; max-width: 46ch; font-size: 0.86rem; line-height: 1.45; color: var(--md-sys-color-on-surface-variant); }
+.transcribe-page .page-header { align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.transcribe-record-btn { background: #ff6a3d !important; color: #fff !important; box-shadow: 0 8px 22px rgba(255,106,61,.4); transition: transform .15s ease, background-color .15s ease; }
+.transcribe-record-btn:hover { background: #c2370f !important; transform: scale(1.05); }
+.transcribe-record-btn.recording { background: #c2370f !important; animation: raglic-rec 1.4s ease-in-out infinite; }
+@keyframes raglic-rec { 0%,100% { box-shadow: 0 0 0 0 rgba(255,106,61,.5); } 50% { box-shadow: 0 0 0 14px rgba(255,106,61,0); } }
+@media (prefers-reduced-motion: reduce) { .transcribe-record-btn.recording { animation: none; } }
+.transcribe-segment-time { color: #c2370f; font-variant-numeric: tabular-nums; }
+.transcribe-result { border-radius: 20px; }
+
