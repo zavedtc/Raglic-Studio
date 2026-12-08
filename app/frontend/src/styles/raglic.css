@@ -1669,3 +1669,7 @@ kbd {
 .transcribe-segment-time { color: #c2370f; font-variant-numeric: tabular-nums; }
 .transcribe-result { border-radius: 20px; }
 
+/* The row menu hangs below the list, so the list must not clip it */
+.models-page .row-list { overflow: visible; }
+.models-page .row-list > .models-local-row:first-child { border-top-left-radius: inherit; border-top-right-radius: inherit; }
+.models-page .row-list > .models-local-row:last-child { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }
