@@ -1626,3 +1626,19 @@ kbd {
 .models-card-done { color: #0f7a6b; font-weight: 600; }
 @media (max-width: 720px) { .models-library-grid { grid-template-columns: minmax(0,1fr); } .models-search { width: 100%; } .models-header-tools { width: 100%; } }
 
+/* ===== Settings ===== */
+.settings-heading .page-title { font-family: var(--font-display, "Bricolage Grotesque Variable", sans-serif); font-size: 2rem; letter-spacing: -0.02em; margin: 0; }
+.settings-sub { margin: 6px 0 0; font-size: 0.86rem; color: var(--md-sys-color-on-surface-variant); }
+.settings-tabs { padding: 4px; border-radius: 999px; }
+.settings-tabs .segmented-item { border-radius: 999px; padding-inline: 14px; }
+.settings-tabs .segmented-item[aria-selected="true"] { background: #0f1217; color: #fff; box-shadow: none; }
+.settings-group-label { font-weight: 600; margin-top: 26px; }
+.settings-page .row-list { border-radius: 18px; }
+.settings-theme-card { border-radius: 16px; padding: 10px 10px 12px; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.settings-theme-card:hover { transform: translateY(-2px); border-color: #ff6a3d; background: var(--md-sys-color-surface); }
+.settings-theme-card[aria-pressed="true"] { border-color: #ff6a3d; box-shadow: 0 0 0 2px rgba(255,106,61,.35); }
+.settings-theme-check { background: #ff6a3d; color: #fff; }
+.settings-switch[aria-checked="true"] { background: #ff6a3d; }
+.settings-slider { accent-color: #ff6a3d; }
+.settings-savebar { border-radius: 16px; border: 1px solid #ff6a3d; }
+
